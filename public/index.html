@@ -1,1 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10151f">
+  <title>TeleCore Web</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="auth" class="auth-wrap">
+    <section class="auth-card">
+      <div class="brand-mark">T</div>
+      <p class="eyebrow">YOUR TELEGRAM, YOUR SPACE</p>
+      <h1>TeleCore <span>Web</span></h1>
+      <p class="muted">Веб-клиент, подключённый к Telegram.</p>
+      <form id="phone-form">
+        <label for="phone">Номер телефона</label>
+        <input id="phone" type="tel" placeholder="+7 700 123 45 67" autocomplete="tel" required>
+        <button type="submit">Получить код <span>→</span></button>
+      </form>
+      <form id="code-form" class="hidden">
+        <label for="code">Код из Telegram</label>
+        <input id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="Код подтверждения" required>
+        <button type="submit">Войти <span>→</span></button>
+      </form>
+      <form id="password-form" class="hidden">
+        <label for="password">Пароль двухэтапной проверки</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Пароль" required>
+        <button type="submit">Подтвердить <span>→</span></button>
+      </form>
+      <p id="auth-note" class="note">Используй только официальный код, полученный от Telegram. Никому его не сообщай.</p>
+      <p id="auth-error" class="error" role="alert"></p>
+    </section>
+  </main>
 
+  <main id="app" class="app hidden">
+    <aside class="sidebar">
+      <header class="side-head">
+        <div class="brand-mini">T</div>
+        <div><b>TeleCore</b><small>WEB MESSENGER</small></div>
+        <button id="logout" class="icon-btn" title="Выйти">↗</button>
+      </header>
+      <div class="profile" id="profile"></div>
+      <div class="search"><span>⌕</span><input id="search" placeholder="Поиск чатов"></div>
+      <div class="section-label">ВАШИ ЧАТЫ <span id="chat-count"></span></div>
+      <nav id="dialogs" class="dialogs"></nav>
+      <footer>Подключено через Telegram API</footer>
+    </aside>
+    <section class="chat-panel">
+      <div id="empty" class="empty">
+        <div class="empty-icon">✦</div>
+        <h2>Добро пожаловать в TeleCore</h2>
+        <p>Выбери чат слева, чтобы открыть переписку.</p>
+      </div>
+      <div id="conversation" class="conversation hidden">
+        <header class="chat-head">
+          <button id="back" class="icon-btn mobile-only">‹</button>
+          <div class="avatar" id="chat-avatar">T</div>
+          <div><h2 id="chat-title">Чат</h2><small>Telegram</small></div>
+        </header>
+        <div id="messages" class="messages"></div>
+        <form id="send-form" class="composer">
+          <input id="message-input" maxlength="4096" placeholder="Написать сообщение..." autocomplete="off">
+          <button type="submit" aria-label="Отправить">➤</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
