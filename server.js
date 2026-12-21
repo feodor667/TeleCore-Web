@@ -18,6 +18,7 @@ if (!API_ID || !API_HASH || !SESSION_SECRET) {
   process.exit(1);
 }
 
+app.set("trust proxy", 1);
 app.use(express.json({ limit: "1mb" }));
 app.use(session({
   name: "telecore.sid",
