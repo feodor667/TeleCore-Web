@@ -71,8 +71,26 @@ app.post("/api/auth/send-code", async (req, res) => {
     });
     await client.connect();
     const sent = await client.sendCode({ apiId: API_ID, apiHash: API_HASH }, phoneNumber);
-    pending.set(req.sessionID, { client, phoneNumber, phoneCodeHash: sent.phoneCodeHash });
-    res.json({ ok: true, message: "Code request sent. Check Telegram." });
+    pending.set(req.sessionID, {
+  client,
+  phoneNumber,
+  phoneCodeHash: sent.phoneCodeHash
+});
+
+req.session.authStarted = true;
+
+await new Promise((resolve, reject) => {
+  req.session.save(err => {
+    if (err) reject(err);
+    else resolve();
+  });
+});
+
+res.json({
+  ok: true,
+  message: "Code request sent. Check Telegram."
+});
+    res.json({ ok: true, message:pending.set(req.sessionID "Code request sent. Check Telegram." });
   } catch (err) {
     res.status(400).json({ error: safeError(err) });
   }
