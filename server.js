@@ -90,7 +90,6 @@ res.json({
   ok: true,
   message: "Code request sent. Check Telegram."
 });
-    res.json({ ok: true, message:pending.set(req.sessionID "Code request sent. Check Telegram." });
   } catch (err) {
     res.status(400).json({ error: safeError(err) });
   }
